@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -261,7 +261,7 @@ td a{color:var(--mute)}
 <symbol id="mklogo" viewBox="0 0 48 48"><path d="M24 2.5l19 11v21l-19 11-19-11v-21z" fill="#0c0b08" stroke="url(#mkg)" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 7l15 8.7v16.6L24 41 9 32.3V15.7z" fill="none" stroke="url(#mkg)" stroke-opacity=".35" stroke-width=".8"/><path d="M13 32V16l5.5 9L24 16v16M28.5 16v16M36 16l-7.5 8.5L36 32" fill="none" stroke="url(#mkg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
 <header class="nav"><div class="wrap navin">
 <a class="brand" href="#top"><span class="mark"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#mklogo"/></svg></span><span class="bname">MK <em>VIP</em></span></a>
-<nav><a href="#picker">Find a plan</a><a href="#plans">All plans</a><a class="navcta" href="#aboutmoney">Get AboutMoney</a></nav>
+<nav><a href="#picker">Find a plan</a><a href="#plans">All plans</a><a class="navcta openapp" id="navapp" href="https://play.google.com/store/apps/details?id=com.techburner.aboutmoney" target="_blank" rel="noopener">Get AboutMoney</a></nav>
 </div></header>
 
 <section class="band hero"><div class="wrap heroin">
@@ -553,7 +553,9 @@ $('crows').innerHTML=USE.map((u,i)=>`<label class="crow" for="h${i}"><span>${u[0
 const calcGB=()=>USE.reduce((t,u,i)=>t+(+S.hrs[i]||0)*u[2],0)*1.1;
 const storeBtns=()=>{const p=`<a class="am-btn${isIOS?' alt':''}" href="${PLAY}" target="_blank" rel="noopener">Get it on Google Play</a>`,a=`<a class="am-btn${isIOS?'':' alt'}" href="${IOS}" target="_blank" rel="noopener">Download on the App Store</a>`;return isIOS?a+p:p+a};
 $('ambtns').innerHTML=storeBtns();
-$('ambarlink').href=isIOS?IOS:PLAY;
+$('ambarlink').href=isIOS?IOS:PLAY;$('navapp').href=isIOS?IOS:PLAY;
+const isAndroid=/Android/i.test(navigator.userAgent),ANDROID_INTENT='intent://details?id=com.techburner.aboutmoney&referrer=utm_source%3Drechargepicker%26utm_medium%3Dwebsite#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url='+encodeURIComponent(PLAY)+';end';
+for(const id of['navapp','ambarlink'])$(id).addEventListener('click',e=>{if(isAndroid){e.preventDefault();location.href=ANDROID_INTENT}else if(isIOS){e.preventDefault();location.href=IOS}});
 
 const region=()=>S.st===''?null:STATES[+S.st][1];
 const stName=()=>S.st===''?'':STATES[+S.st][0];
