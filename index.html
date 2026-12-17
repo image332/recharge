@@ -13,7 +13,12 @@
 :root{color-scheme:dark;--bg:light-dark(#fbf9f4,#09090a);--sf:light-dark(#f3efe6,#0f0f11);--card:light-dark(#ffffff,#16161a);--ink:light-dark(#15130e,#f6f2e7);--mute:light-dark(#6b6657,#a9a496);--line:light-dark(#e6dfcc,#2b2820);--gold:light-dark(#9a7416,#d4af37);--goldsoft:light-dark(#f6ecd0,#2a2412);--on-gold:#17120a;--gg:linear-gradient(135deg,#f4df94 0%,#d4af37 48%,#a8801f 100%);--shadow:light-dark(0 1px 2px rgba(40,30,5,.08),0 1px 2px rgba(0,0,0,.6))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 @media(prefers-color-scheme:light){:root:not([data-theme]){color-scheme:light}}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+a,button,summary,label,select,input,.chip,.seg button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus:not(:focus-visible){outline:none}
+button,summary,.chip,.seg button,.nav a,.am-btn,.am-card,.reel-poster,.ig,.tog,th{-webkit-user-select:none;user-select:none}
+::selection{background:rgba(212,175,55,.35);color:inherit}
+a:active,button:active,.chip:active,.am-card:active,.reel-poster:active{opacity:.85;transition:opacity .08s}
 html,body{margin:0}
 html{scroll-padding-top:16px}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Google Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:72px;-webkit-font-smoothing:antialiased}
